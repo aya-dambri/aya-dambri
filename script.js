@@ -16,6 +16,23 @@
             window.clarity('set', 'from', from);
             window.clarity('event', 'from_' + from);
         }
+
+        /* Auto-detect platform from the in-app browser / referrer */
+        const ua = navigator.userAgent || '';
+        const ref = document.referrer || '';
+        let platform = '';
+        if (/Instagram/i.test(ua) || /instagram\.com/i.test(ref)) platform = 'instagram';
+        else if (/LinkedInApp/i.test(ua) || /linkedin\.com|lnkd\.in/i.test(ref)) platform = 'linkedin';
+        else if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) || /facebook\.com|fb\.com|fb\.me/i.test(ref)) platform = 'facebook';
+        else if (/^ig-|^instagram/i.test(from)) platform = 'instagram';
+        else if (/^li-|^linkedin/i.test(from)) platform = 'linkedin';
+        else if (/^fb-|^facebook/i.test(from)) platform = 'facebook';
+        else if (ref && !ref.includes(location.hostname)) platform = 'other';
+        else platform = 'direct';
+        if (typeof window.clarity === 'function') {
+            window.clarity('set', 'platform', platform);
+            window.clarity('event', 'platform_' + platform);
+        }
     } catch (e) { }
 
     /* ---------- Year ---------- */
@@ -180,37 +197,6 @@
             card.addEventListener('mouseleave', () => { card.style.transform = ''; });
         });
     }
-
-    /* ---------- Portfolio filters ---------- */
-    const filterBtns = $$('.filter-btn');
-    const indicator = $('.filter-indicator');
-    const cards = $$('.project-card');
-    const moveIndicator = btn => {
-        indicator.style.width = btn.offsetWidth + 'px';
-        indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
-    };
-    const activeBtn = () => $('.filter-btn.active');
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            moveIndicator(btn);
-            const f = btn.dataset.filter;
-            cards.forEach(card => {
-                const show = f === 'all' || card.dataset.category.split(' ').includes(f);
-                card.classList.remove('is-entering');
-                card.classList.toggle('is-hidden', !show);
-                if (show) {
-                    card.classList.add('in');
-                    void card.offsetWidth; // restart animation
-                    card.classList.add('is-entering');
-                }
-            });
-        });
-    });
-    window.addEventListener('load', () => moveIndicator(activeBtn()));
-    window.addEventListener('resize', () => moveIndicator(activeBtn()));
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveIndicator(activeBtn()));
 
     /* ---------- Screenshot fallback ---------- */
     $$('img.shot').forEach(img => {
