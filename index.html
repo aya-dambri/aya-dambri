@@ -4,650 +4,618 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Aya Dambri </title>
-    <link href="/favicon.png" rel="icon">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <title>Aya Dambri Web Developer</title>
+    <meta name="description"
+        content="Aya Dambri Web Developer from Algeria. React, Next.js, Node.js, Django, AWS">
+    <link href="./favicon.png" rel="icon">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
     <link href="style.css" rel="stylesheet">
+    <script>
+        // Enable JS-only styles (reveal animations) and restore saved theme before paint
+        document.documentElement.classList.add('js');
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { }
+    </script>
 </head>
 
 <body>
+    <!-- Scroll progress -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Cursor glow (desktop only) -->
+    <div class="cursor-glow" aria-hidden="true"></div>
+
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#home">
-                <img src="./logo.png" alt="Aya's Portfolio" style="width: 200px; height: 50px;">
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <a class="brand" href="#home" aria-label="Aya Dambri home">
+                <img src="./logo.png" alt="Aya Dambri">
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#services">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#portfolio">Portfolio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
-                </ul>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#current" class="nav-link">Now</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="#contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+                <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="hero-content">
-                        <div class="profile-image mx-auto mb-4">
-                            <img src="./image.png" alt="Aya" style="width: 180px; border-radius: 50%;">
-                        </div>
-                        <span class="availability-badge"><span class="dot"></span> Available for new projects</span>
-                        <h2 class="hero-greeting">Hi, I'm Aya 👋</h2>
-                        <h1 class="hero-title"><span class="highlight">Welcome</span> to my Portfolio!</h1>
-                        <p class="hero-subtitle">
-                            I’m a passionate developer from Algeria, always eager to learn
-                            and create meaningful digital experiences.
+    <main>
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+                <div class="grid-overlay"></div>
+            </div>
+
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    
+                    <p class="hero-greeting reveal">Hi, I'm Aya <span class="wave">👋</span></p>
+
+                    <h1 class="hero-title reveal">
+                        I build
+                        <span class="gradient-text typed" id="typed">modern web apps</span><span class="caret"
+                            aria-hidden="true"></span>
+                    </h1>
+
+                    <p class="hero-subtitle reveal">
+                        Web Developer from Algeria with a Master's degree from University Constantine 2.
+                        I design, build and maintain fast, reliable digital products from pixel-perfect
+                        interfaces to cloud infrastructure.
+                    </p>
+
+                    <div class="hero-actions reveal">
+                        <a href="#portfolio" class="btn btn-primary">
+                            View My Work <i class="fas fa-arrow-down"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-ghost">
+                            <i class="fas fa-paper-plane"></i> Let's Talk
+                        </a>
+                    </div>
+
+                    <div class="hero-meta reveal">
+                        <span><i class="fas fa-location-dot"></i> Algeria</span>
+                        <span><i class="fas fa-circle available"></i> Available for new projects</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="avatar-wrap">
+                        <div class="avatar-ring"></div>
+                        <img src="./image.png" alt="Aya Dambri" class="avatar">
+                        <div class="float-chip chip-1"><i class="fab fa-react"></i> React</div>
+                        <div class="float-chip chip-2"><i class="fab fa-node-js"></i> Node.js</div>
+                        <div class="float-chip chip-3"><i class="fab fa-aws"></i> AWS</div>
+                        <div class="float-chip chip-4"><i class="fab fa-python"></i> Django</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-hint" aria-label="Scroll to About">
+                <span class="mouse"><span class="wheel"></span></span>
+            </a>
+        </section>
+
+        <!-- Tech marquee -->
+        <div class="marquee" aria-label="Technologies">
+            <div class="marquee-track">
+                <span><i class="fab fa-react"></i> React.js</span>
+                <span><i class="fas fa-n"></i> Next.js</span>
+                <span><i class="fab fa-node-js"></i> Node.js</span>
+                <span><i class="fab fa-python"></i> Django</span>
+                <span><i class="fab fa-php"></i> PHP</span>
+                <span><i class="fas fa-database"></i> PostgreSQL</span>
+                <span><i class="fab fa-docker"></i> Docker</span>
+                <span><i class="fab fa-aws"></i> AWS</span>
+                <span><i class="fab fa-github"></i> GitHub</span>
+                <span><i class="fas fa-diagram-project"></i> n8n</span>
+                <span><i class="fas fa-cubes"></i> Odoo</span>
+                <!-- duplicate for seamless loop -->
+                <span aria-hidden="true"><i class="fab fa-react"></i> React.js</span>
+                <span aria-hidden="true"><i class="fas fa-n"></i> Next.js</span>
+                <span aria-hidden="true"><i class="fab fa-node-js"></i> Node.js</span>
+                <span aria-hidden="true"><i class="fab fa-python"></i> Django</span>
+                <span aria-hidden="true"><i class="fab fa-php"></i> PHP</span>
+                <span aria-hidden="true"><i class="fas fa-database"></i> PostgreSQL</span>
+                <span aria-hidden="true"><i class="fab fa-docker"></i> Docker</span>
+                <span aria-hidden="true"><i class="fab fa-aws"></i> AWS</span>
+                <span aria-hidden="true"><i class="fab fa-github"></i> GitHub</span>
+                <span aria-hidden="true"><i class="fas fa-diagram-project"></i> n8n</span>
+                <span aria-hidden="true"><i class="fas fa-cubes"></i> Odoo</span>
+            </div>
+        </div>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">About Me</span>
+                    <h2 class="section-title">Master's graduate &amp; <span class="gradient-text">web</span>
+                        developer</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-left">
+                        <p class="lead reveal">
+                            I hold a Master's degree (Master 2) from University Constantine 2. I started as a
+                            Frontend Developer, and my work now spans the whole modern web stack interfaces,
+                            APIs, databases and the cloud that runs them.
                         </p>
-                        <div class="hero-actions">
-                            <button class="btn btn-outline-connect" onclick="scrollToPortfolio()">
-                                View My Work
+
+                        <h3 class="sub-title reveal">My Journey</h3>
+                        <ol class="timeline">
+                            <li class="timeline-item reveal">
+                                <span class="t-dot"><i class="fas fa-graduation-cap"></i></span>
+                                <div class="t-body">
+                                    <h4>Master's Degree</h4>
+                                    <p>University Constantine 2</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="t-dot"><i class="fas fa-laptop-code"></i></span>
+                                <div class="t-body">
+                                    <h4>Frontend Developer</h4>
+                                    <p>React, Next.js &amp; MUI interfaces for live products</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="t-dot"><i class="fas fa-layer-group"></i></span>
+                                <div class="t-body">
+                                    <h4>Full Stack Developer</h4>
+                                    <p>End-to-end development: backend, databases, DevOps &amp; cloud</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item current reveal">
+                                <span class="t-dot"><i class="fas fa-bolt"></i></span>
+                                <div class="t-body">
+                                    <h4>Pointili <span class="pill pill-live">Now</span></h4>
+                                    <p>HR platform at Tanemirt Tech. All updates: client &amp; admin panels, backend, mobile app
+                                        design</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="about-right">
+                        <div class="card skills-card reveal">
+                            <h3 class="sub-title">Technologies I Work With</h3>
+
+                            <div class="skill-group">
+                                <h4><i class="fas fa-palette"></i> Frontend</h4>
+                                <div class="tags">
+                                    <span class="tag">React.js</span>
+                                    <span class="tag">Next.js</span>
+                                    <span class="tag">HTML5</span>
+                                    <span class="tag">CSS3</span>
+                                    <span class="tag">JavaScript</span>
+                                    <span class="tag">Bootstrap</span>
+                                    <span class="tag">MUI</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-group">
+                                <h4><i class="fas fa-server"></i> Backend</h4>
+                                <div class="tags">
+                                    <span class="tag">Node.js</span>
+                                    <span class="tag">Django</span>
+                                    <span class="tag">PHP</span>
+                                    <span class="tag">Odoo (Custom)</span>
+                                    <span class="tag">PostgreSQL</span>
+                                    <span class="tag">MySQL</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-group">
+                                <h4><i class="fas fa-cloud"></i> DevOps &amp; Cloud</h4>
+                                <div class="tags">
+                                    <span class="tag">Docker</span>
+                                    <span class="tag">GitHub</span>
+                                    <span class="tag">n8n</span>
+                                    <span class="tag">AWS S3</span>
+                                    <span class="tag">AWS EC2</span>
+                                    <span class="tag">AWS RDS</span>
+                                    <span class="tag">AWS ECR</span>
+                                    <span class="tag">Hostinger VPS</span>
+                                    <span class="tag">Huawei Cloud</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card meters reveal" id="meters">
+                            <div class="meter">
+                                <div class="meter-top"><span>Frontend Development</span><span
+                                        class="meter-val" data-value="95">0%</span></div>
+                                <div class="meter-bar"><div class="meter-fill" data-width="95"></div></div>
+                            </div>
+                            <div class="meter">
+                                <div class="meter-top"><span>Backend Development</span><span
+                                        class="meter-val" data-value="85">0%</span></div>
+                                <div class="meter-bar"><div class="meter-fill" data-width="85"></div></div>
+                            </div>
+                            <div class="meter">
+                                <div class="meter-top"><span>UI/UX Design</span><span class="meter-val"
+                                        data-value="75">0%</span></div>
+                                <div class="meter-bar"><div class="meter-fill" data-width="75"></div></div>
+                            </div>
+                            <div class="meter">
+                                <div class="meter-top"><span>Cloud &amp; DevOps</span><span class="meter-val"
+                                        data-value="65">0%</span></div>
+                                <div class="meter-bar"><div class="meter-fill" data-width="65"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Currently working on: Pointili -->
+        <section id="current" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Currently Working On</span>
+                    <h2 class="section-title">Developing &amp; evolving <span class="gradient-text">Pointili</span></h2>
+                </div>
+
+                <article class="feature reveal">
+                    <div class="feature-media">
+                        <div class="browser">
+                            <div class="browser-bar">
+                                <span></span><span></span><span></span>
+                                <div class="browser-url"><i class="fas fa-lock"></i> pointili.com</div>
+                            </div>
+                            <div class="browser-screen">
+                                <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fpointili.com%2F?w=1200&h=800"
+                                    alt="Pointili website" loading="lazy" class="shot">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-body">
+                        <div class="feature-badges">
+                            <span class="pill pill-live"><span class="dot"></span> Active development</span>
+                            <span class="pill">Ongoing</span>
+                        </div>
+                        <h3>Pointili</h3>
+                        <p class="feature-tagline">
+                            <i class="fas fa-people-group"></i> HR management platform
+                        </p>
+                        <p>
+                            Pointili simplifies HR management by automating processes. It centralizes
+                            HR operations so companies save time and can focus on developing their teams.
+                        </p>
+                        <p>
+                            Pointili was originally developed by <strong>IndiaNIC International</strong>. When my
+                            company, <strong>Tanemirt Tech</strong>, ended its collaboration with IndiaNIC, the
+                            codebase was handed over in-house, and I now develop and ship all of Pointili's
+                            updates across the full product.
+                        </p>
+
+                        <ul class="checklist">
+                            <li><i class="fas fa-check"></i> <span><strong>Client panel</strong> - new features
+                                    and updates</span></li>
+                            <li><i class="fas fa-check"></i> <span><strong>Admin panel</strong> - new features
+                                    and updates</span></li>
+                            <li><i class="fas fa-check"></i> <span><strong>Backend</strong> - APIs, logic and
+                                    ongoing improvements</span></li>
+                            <li><i class="fas fa-check"></i> <span><strong>Mobile app</strong> - redesigning and
+                                    updating the UI</span></li>
+                        </ul>
+
+                        <div class="feature-actions">
+                            <a href="https://pointili.com/" target="_blank" rel="noopener" class="btn btn-primary">
+                                Visit Pointili <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <button class="btn btn-ghost" data-modal="pointili">
+                                <i class="fas fa-circle-info"></i> Details
                             </button>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-
-            <div class="about-content">
-                <!-- Left Content -->
-                <div class="about-text">
-                    <div class="about-intro">
-                        <span class="about-label">Who I Am</span>
-                        <h3 class="about-heading">Master's Graduate & Full Stack Developer</h3>
-                        <p class="about-description">
-                            I hold a Master's degree (Master 2) from University Constantine 2 and currently work as a
-                            Frontend Developer. My expertise, however, extends well beyond the frontend - I'm a
-                            full-stack developer with hands-on experience across the modern web stack.
-                        </p>
-                    </div>
-
-                    <div class="about-journey">
-                        <h4 class="journey-title">My Journey</h4>
-                        <div class="journey-timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <h5>Master's Degree</h5>
-                                    <p>University Constantine 2</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <h5>Frontend Developer</h5>
-                                    <p>Current Position</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <h5>Full Stack Developer</h5>
-                                    <p>Growing Into End-to-End Development</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Services -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Services</span>
+                    <h2 class="section-title">What I can <span class="gradient-text">do for you</span></h2>
+                    <p class="section-subtitle">Everything you need to launch, scale, and maintain your digital
+                        products.</p>
                 </div>
 
-                <!-- Right Content - Skills Grid -->
-                <div class="about-skills">
-                    <div class="skills-header">
-                        <span class="skills-label">My Expertise</span>
-                        <h4 class="skills-title">Technologies I Master</h4>
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <div class="service-icon"><i class="fas fa-code"></i></div>
+                        <h3>Full Stack Development</h3>
+                        <p>Complete web applications from concept to deployment with modern technologies.</p>
+                        <ul>
+                            <li>React.js &amp; Node.js applications</li>
+                            <li>Database design &amp; optimization</li>
+                            <li>API development &amp; integration</li>
+                        </ul>
                     </div>
 
-                    <div class="skills-grid">
-                        <div class="skill-category">
-                            <h5 class="category-title">Frontend</h5>
-                            <div class="skill-tags">
-                                <span class="skill-tag">React.js</span>
-                                <span class="skill-tag">Next.js</span>
-                                <span class="skill-tag">HTML5</span>
-                                <span class="skill-tag">CSS3</span>
-                                <span class="skill-tag">JavaScript</span>
-                                <span class="skill-tag">Bootstrap</span>
-                                <span class="skill-tag">MUI</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h5 class="category-title">Backend</h5>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Node.js</span>
-                                <span class="skill-tag">Django</span>
-                                <span class="skill-tag">PHP</span>
-                                <span class="skill-tag">Odoo (Custom)</span>
-                                <span class="skill-tag">PostgreSQL</span>
-                                <span class="skill-tag">MySQL</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h5 class="category-title">DevOps & Cloud</h5>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Docker</span>
-                                <span class="skill-tag">GitHub</span>
-                                <span class="skill-tag">n8n</span>
-                                <span class="skill-tag">AWS S3</span>
-                                <span class="skill-tag">AWS EC2</span>
-                                <span class="skill-tag">AWS RDS</span>
-                                <span class="skill-tag">AWS ECR</span>
-                                <span class="skill-tag">Hostinger VPS</span>
-                                <span class="skill-tag">Huawei Cloud</span>
-                            </div>
-                        </div>
+                    <div class="service-card reveal">
+                        <div class="service-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                        <h3>Maintenance &amp; Takeover</h3>
+                        <p>Taking over existing products built by other teams and keeping them moving forward.</p>
+                        <ul>
+                            <li>Codebase audits &amp; onboarding</li>
+                            <li>New features &amp; regular updates</li>
+                            <li>Bug fixing &amp; performance tuning</li>
+                        </ul>
                     </div>
 
-                    <div class="skills-visual">
-                        <div class="skill-meter">
-                            <div class="meter-item">
-                                <span class="meter-label">Frontend Development</span>
-                                <div class="meter-bar">
-                                    <div class="meter-fill" data-width="95%"></div>
-                                </div>
-                            </div>
-                            <div class="meter-item">
-                                <span class="meter-label">Backend Development</span>
-                                <div class="meter-bar">
-                                    <div class="meter-fill" data-width="85%"></div>
-                                </div>
-                            </div>
-                            <div class="meter-item">
-                                <span class="meter-label">Cloud & DevOps</span>
-                                <div class="meter-bar">
-                                    <div class="meter-fill" data-width="65%"></div>
-                                </div>
-                            </div>
-                            <div class="meter-item">
-                                <span class="meter-label">UI/UX Design</span>
-                                <div class="meter-bar">
-                                    <div class="meter-fill" data-width="75%"></div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="service-card reveal">
+                        <div class="service-icon"><i class="fas fa-mobile-screen"></i></div>
+                        <h3>Responsive Web Design</h3>
+                        <p>Beautiful, responsive websites that work perfectly on every device.</p>
+                        <ul>
+                            <li>Mobile-first approach</li>
+                            <li>Bootstrap &amp; MUI implementation</li>
+                            <li>Cross-browser compatibility</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card reveal">
+                        <div class="service-icon"><i class="fas fa-cloud"></i></div>
+                        <h3>Cloud Solutions</h3>
+                        <p>AWS deployment and management for scalable, reliable applications.</p>
+                        <ul>
+                            <li>EC2, S3, RDS setup</li>
+                            <li>Auto-scaling configuration</li>
+                            <li>Performance optimization</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card reveal">
+                        <div class="service-icon"><i class="fab fa-docker"></i></div>
+                        <h3>DevOps &amp; Deployment</h3>
+                        <p>Containerization and automated pipelines for efficient workflows.</p>
+                        <ul>
+                            <li>Docker containerization</li>
+                            <li>CI/CD pipeline setup</li>
+                            <li>Environment management</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card reveal">
+                        <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+                        <h3>UI/UX Design</h3>
+                        <p>User-centered design that combines aesthetics with a great experience.</p>
+                        <ul>
+                            <li>Modern interface design</li>
+                            <li>User experience optimization</li>
+                            <li>Interactive prototyping</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-
-    <!-- Services Section -->
-    <section id="services" class="services-section">
-        <div class="container">
-            <h2 class="section-title">Services</h2>
-            <p class="section-subtitle">Everything you need to launch, scale, and maintain your digital products.</p>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <h4 class="service-title">Full Stack Development</h4>
-                    </div>
-                    <p class="service-description">Complete web application development from concept to deployment with
-                        modern technologies.</p>
-                    <ul class="service-features">
-                        <li>React.js & Node.js Applications</li>
-                        <li>Database Design & Optimization</li>
-                        <li>API Development & Integration</li>
-                    </ul>
+        <!-- Portfolio -->
+        <section id="portfolio" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Portfolio</span>
+                    <h2 class="section-title">Selected <span class="gradient-text">projects</span></h2>
+                    <p class="section-subtitle">Live products I've designed, built, shipped and keep improving.</p>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <h4 class="service-title">Responsive Web Design</h4>
-                    </div>
-                    <p class="service-description">Creating beautiful, responsive websites that work perfectly on all
-                        devices.</p>
-                    <ul class="service-features">
-                        <li>Mobile-First Design Approach</li>
-                        <li>Bootstrap & MUI Implementation</li>
-                        <li>Cross-Browser Compatibility</li>
-                    </ul>
+                <div class="filters reveal" role="tablist">
+                    <span class="filter-indicator" aria-hidden="true"></span>
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="frontend">Frontend</button>
+                    <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+                    <button class="filter-btn" data-filter="maintenance">Maintenance</button>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fas fa-cloud"></i>
+                <div class="projects-grid">
+                    <!-- Pointili -->
+                    <article class="project-card reveal" data-category="fullstack maintenance">
+                        <div class="project-media">
+                            <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fpointili.com%2F?w=1200&h=800"
+                                alt="Pointili" loading="lazy" class="shot">
+                            <span class="project-ribbon"><i class="fas fa-bolt"></i> Current</span>
+                            <div class="project-overlay">
+                                <a href="https://pointili.com/" target="_blank" rel="noopener"
+                                    class="round-btn" aria-label="Open Pointili"><i
+                                        class="fas fa-arrow-up-right-from-square"></i></a>
+                                <button class="round-btn" data-modal="pointili" aria-label="Pointili details"><i
+                                        class="fas fa-expand"></i></button>
+                            </div>
                         </div>
-                        <h4 class="service-title">Cloud Solutions</h4>
-                    </div>
-                    <p class="service-description">AWS cloud deployment and management for scalable, reliable
-                        applications.</p>
-                    <ul class="service-features">
-                        <li>EC2, S3, RDS Setup</li>
-                        <li>Auto-scaling Configuration</li>
-                        <li>Performance Optimization</li>
-                    </ul>
-                </div>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span>Ongoing</span>
+                                <span class="status"><span class="dot dev"></span> In development</span>
+                            </div>
+                            <h3>Pointili</h3>
+                            <p>HR management platform that automates processes and centralizes HR
+                                operations. Originally built by IndiaNIC International, now developed in-house at
+                                Tanemirt Tech, where I handle all updates: client panel, admin panel, backend and
+                                mobile app design.</p>
+                            <div class="tags tags-sm">
+                                <span class="tag">Client Panel</span>
+                                <span class="tag">Admin Panel</span>
+                                <span class="tag">Backend</span>
+                                <span class="tag">Mobile UI</span>
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="service-card">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fas fa-database"></i>
+                    <!-- Samdo -->
+                    <article class="project-card reveal" data-category="frontend">
+                        <div class="project-media">
+                            <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsamdo.ae%2F?w=1200&h=800"
+                                alt="Samdo Auto Parts" loading="lazy" class="shot">
+                            <div class="project-overlay">
+                                <a href="https://samdo.ae/" target="_blank" rel="noopener" class="round-btn"
+                                    aria-label="Open Samdo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <button class="round-btn" data-modal="samdo" aria-label="Samdo details"><i
+                                        class="fas fa-expand"></i></button>
+                            </div>
                         </div>
-                        <h4 class="service-title">Database Solutions</h4>
-                    </div>
-                    <p class="service-description">Efficient database design and optimization for high-performance
-                        applications.</p>
-                    <ul class="service-features">
-                        <li>PostgreSQL & MySQL Design</li>
-                        <li>Query Optimization</li>
-                        <li>Data Migration & Backup</li>
-                    </ul>
-                </div>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span>2025</span>
+                                <span class="status"><span class="dot live"></span> Live</span>
+                            </div>
+                            <h3>Samdo Auto Parts</h3>
+                            <p>Online marketplace for high-quality car parts in the UAE and Middle East, with
+                                multi-language support.</p>
+                            <div class="tags tags-sm">
+                                <span class="tag">React.js</span>
+                                <span class="tag">MUI</span>
+                                <span class="tag">i18n</span>
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="service-card">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fab fa-docker"></i>
+                    <!-- Ehare-Tech -->
+                    <article class="project-card reveal" data-category="fullstack">
+                        <div class="project-media">
+                            <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.ehare-tech.com%2F?w=1200&h=800"
+                                alt="Ehare-Tech" loading="lazy" class="shot">
+                            <div class="project-overlay">
+                                <a href="https://www.ehare-tech.com/" target="_blank" rel="noopener"
+                                    class="round-btn" aria-label="Open Ehare-Tech"><i
+                                        class="fas fa-arrow-up-right-from-square"></i></a>
+                                <button class="round-btn" data-modal="ehare-tech" aria-label="Ehare-Tech details"><i
+                                        class="fas fa-expand"></i></button>
+                            </div>
                         </div>
-                        <h4 class="service-title">DevOps & Deployment</h4>
-                    </div>
-                    <p class="service-description">Containerization and automated deployment pipelines for efficient
-                        workflows.</p>
-                    <ul class="service-features">
-                        <li>Docker Containerization</li>
-                        <li>CI/CD Pipeline Setup</li>
-                        <li>Environment Management</li>
-                    </ul>
-                </div>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span>2024</span>
+                                <span class="status"><span class="dot live"></span> Live</span>
+                            </div>
+                            <h3>Ehare-Tech Platform</h3>
+                            <p>Accounting platform featuring CRM, e-invoicing, e-documents and an analytics
+                                dashboard.</p>
+                            <div class="tags tags-sm">
+                                <span class="tag">React.js</span>
+                                <span class="tag">MUI</span>
+                                <span class="tag">PHP</span>
+                                <span class="tag">Bootstrap</span>
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="service-card">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fas fa-paint-brush"></i>
+                    <!-- Virta Calls -->
+                    <article class="project-card reveal" data-category="frontend">
+                        <div class="project-media">
+                            <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.virta-calls.com%2F?w=1200&h=800"
+                                alt="Virta Calls" loading="lazy" class="shot">
+                            <div class="project-overlay">
+                                <a href="https://www.virta-calls.com/" target="_blank" rel="noopener"
+                                    class="round-btn" aria-label="Open Virta Calls"><i
+                                        class="fas fa-arrow-up-right-from-square"></i></a>
+                                <button class="round-btn" data-modal="virta-calls" aria-label="Virta Calls details"><i
+                                        class="fas fa-expand"></i></button>
+                            </div>
                         </div>
-                        <h4 class="service-title">UI/UX Design</h4>
-                    </div>
-                    <p class="service-description">User-centered design that combines aesthetics with excellent user
-                        experience.</p>
-                    <ul class="service-features">
-                        <li>Modern Interface Design</li>
-                        <li>User Experience Optimization</li>
-                        <li>Interactive Prototyping</li>
-                    </ul>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span>2023</span>
+                                <span class="status"><span class="dot live"></span> Live</span>
+                            </div>
+                            <h3>Virta Calls</h3>
+                            <p>Real-time customer communication tool with video calling and instant messaging.</p>
+                            <div class="tags tags-sm">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">PHP</span>
+                                <span class="tag">JS</span>
+                                <span class="tag">Bootstrap</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio-section">
-        <div class="container">
-            <h2 class="section-title">Portfolio</h2>
-            <p class="section-subtitle">A selection of live projects I've designed, built, and shipped.</p>
-
-            <!-- Portfolio Filters -->
-            <div class="portfolio-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="frontend">Frontend</button>
-                <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-            </div>
-
-            <!-- Portfolio Grid -->
-            <div class="portfolio-grid">
-
-                <!-- Project 2: Virta Calls -->
-                <div class="portfolio-card" data-category="web frontend">
-                    <div class="portfolio-image-container">
-                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.virta-calls.com%2F?w=1200&h=800"
-                            alt="Virta Calls" class="portfolio-image" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-overlay-content">
-                                <div class="project-info">
-                                    <h3 class="project-title">Virta Calls</h3>
-                                    <p class="project-category">Communication Platform</p>
-                                    <div class="project-tech">
-                                        <span class="tech-tag">HTML</span>
-                                        <span class="tech-tag">CSS</span>
-                                        <span class="tech-tag">PHP</span>
-                                        <span class="tech-tag">JS</span>
-                                        <span class="tech-tag">Bootstrap</span>
-                                    </div>
-                                </div>
-                                <div class="project-actions">
-                                    <a href="https://www.virta-calls.com/" target="_blank" class="action-btn primary">
-                                        <i class="fas fa-external-link-alt"></i>
-                                        Live Demo
-                                    </a>
-                                    <button class="action-btn secondary" onclick="openProjectModal('virta-calls')">
-                                        <i class="fas fa-info-circle"></i>
-                                        Details
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="portfolio-content">
-                        <div class="project-meta">
-                            <span class="project-date">2023</span>
-                            <div class="project-status">
-                                <span class="status-dot live"></span>
-                                Live
-                            </div>
-                        </div>
-                        <h4 class="portfolio-title">Virta Calls</h4>
-                        <p class="portfolio-description">
-                            Real-time customer communication tool supporting video calling and instant messaging.
-                            Designed for smooth, modern engagement.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Project 1: Ehare-Tech -->
-                <div class="portfolio-card" data-category="web fullstack">
-                    <div class="portfolio-image-container">
-                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.ehare-tech.com%2F?w=1200&h=800"
-                            alt="Ehare-Tech" class="portfolio-image" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-overlay-content">
-                                <div class="project-info">
-                                    <h3 class="project-title">Ehare-Tech</h3>
-                                    <p class="project-category">Accounting Platform</p>
-                                    <div class="project-tech">
-                                        <span class="tech-tag">React.js</span>
-                                        <span class="tech-tag">MUI</span>
-                                        <span class="tech-tag">PHP</span>
-                                        <span class="tech-tag">Bootstrap</span>
-                                    </div>
-                                </div>
-                                <div class="project-actions">
-                                    <a href="https://www.ehare-tech.com/" target="_blank" class="action-btn primary">
-                                        <i class="fas fa-external-link-alt"></i>
-                                        Live Demo
-                                    </a>
-                                    <button class="action-btn secondary" onclick="openProjectModal('ehare-tech')">
-                                        <i class="fas fa-info-circle"></i>
-                                        Details
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="portfolio-content">
-                        <div class="project-meta">
-                            <span class="project-date">2024</span>
-                            <div class="project-status">
-                                <span class="status-dot live"></span>
-                                Live
-                            </div>
-                        </div>
-                        <h4 class="portfolio-title">Ehare-Tech Platform</h4>
-                        <p class="portfolio-description">
-                            A comprehensive platform that simplifies accounting, featuring CRM, e-invoicing,
-                            e-documents, and an analytics dashboard.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Project 3: Samdo -->
-                <div class="portfolio-card" data-category="web frontend">
-                    <div class="portfolio-image-container">
-                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsamdo.ae%2F?w=1200&h=800" alt="Samdo"
-                            class="portfolio-image" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-overlay-content">
-                                <div class="project-info">
-                                    <h3 class="project-title">Samdo</h3>
-                                    <p class="project-category">E-Commerce Spare Parts</p>
-                                    <div class="project-tech">
-                                        <span class="tech-tag">React.js</span>
-                                        <span class="tech-tag">MUI</span>
-                                        <span class="tech-tag">i18n</span>
-                                    </div>
-                                </div>
-                                <div class="project-actions">
-                                    <a href="https://samdo.ae/" target="_blank" class="action-btn primary">
-                                        <i class="fas fa-external-link-alt"></i>
-                                        Live Demo
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="portfolio-content">
-                        <div class="project-meta">
-                            <span class="project-date">2025</span>
-                            <div class="project-status">
-                                <span class="status-dot live"></span>
-                                Live
-                            </div>
-                        </div>
-                        <h4 class="portfolio-title">Samdo Auto Parts</h4>
-                        <p class="portfolio-description">
-                            Online marketplace for high-quality car parts in the UAE and Middle East. Multi-language
-                            support and optimized for fast delivery.
-                        </p>
-                    </div>
-                </div>
-
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <h2 class="section-title">Let's Work Together</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8 text-center">
-                    <p class="lead mb-4">
-                        Ready to bring your ideas to life? I'm always excited to work on new projects.
-                        Let's discuss how I can help you build something extraordinary.
-                    </p>
-                    <p class="mb-4">
-                        Whether you need a brand-new web application or want to improve an existing system, I'm here
-                        to help!
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <div class="contact-glow" aria-hidden="true"></div>
+                    <span class="eyebrow eyebrow-light">Contact</span>
+                    <h2>Let's build something <br class="hide-sm">extraordinary together.</h2>
+                    <p>
+                        Need a brand-new web application, or someone to take over and improve an existing system?
+                        I'm always excited to work on new projects.
                     </p>
 
-                    <div class="contact-info-row">
-                        <a href="mailto:ayadambri13@gmail.com"><i
-                                class="fas fa-envelope me-2"></i>ayadambri13@gmail.com</a>
-                        <span><i class="fas fa-map-marker-alt me-2"></i>Algeria</span>
+                    <div class="contact-actions">
+                        <a href="mailto:ayadambri13@gmail.com" class="btn btn-light">
+                            <i class="fas fa-envelope"></i> ayadambri13@gmail.com
+                        </a>
+                        <button class="btn btn-outline-light" id="copyEmail" data-email="ayadambri13@gmail.com">
+                            <i class="fas fa-copy"></i> <span>Copy email</span>
+                        </button>
                     </div>
+
+                    <p class="contact-loc"><i class="fas fa-location-dot"></i> Based in Algeria · Working remotely
+                        worldwide</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
-    <footer class="py-4 bg-dark text-white text-center">
-        <div class="container">
-            <p class="mb-2">&copy; 2026 Aya. All rights reserved.</p>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <img src="./logo.png" alt="Aya Dambri" class="footer-logo">
+            <p>&copy; <span id="year">2026</span> Aya Dambri. All rights reserved.</p>
+            <a href="#home" class="to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+    <!-- Project modal -->
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" data-close aria-label="Close"><i class="fas fa-xmark"></i></button>
+            <div class="modal-media"><img src="" alt="" id="modalImg" class="shot"></div>
+            <div class="modal-body">
+                <div class="project-meta" id="modalMeta"></div>
+                <h3 id="modalTitle"></h3>
+                <p class="modal-cat" id="modalCat"></p>
+                <p id="modalDesc"></p>
+                <ul class="checklist" id="modalPoints"></ul>
+                <div class="tags tags-sm" id="modalTags"></div>
+                <a href="#" target="_blank" rel="noopener" class="btn btn-primary" id="modalLink">
+                    Visit website <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+    </div>
 
-        // Function to scroll to contact section
-        function scrollToContact() {
-            document.getElementById('contact').scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-
-        // Function to scroll to portfolio section
-        function scrollToPortfolio() {
-            document.getElementById('portfolio').scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-
-        // Navbar background change on scroll
-        window.addEventListener('scroll', function () {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Add staggered animation to elements when they come into view
-        const observerOptions = {
-            threshold: 0.5,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const skillObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const meterFills = entry.target.querySelectorAll('.meter-fill');
-                    meterFills.forEach(fill => {
-                        const width = fill.getAttribute('data-width');
-                        setTimeout(() => {
-                            fill.style.width = width;
-                        }, 500);
-                    });
-                }
-            });
-        }, observerOptions);
-
-        document.addEventListener('DOMContentLoaded', function () {
-            const skillsVisual = document.querySelector('.skills-visual');
-            if (skillsVisual) {
-                skillObserver.observe(skillsVisual);
-            }
-        });
-
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Add staggered animation delay
-                    const elements = entry.target.parentElement.children;
-                    Array.from(elements).forEach((el, index) => {
-                        if (el === entry.target) {
-                            el.style.animationDelay = `${index * 0.1}s`;
-                            el.classList.add('animate-in');
-                        }
-                    });
-                }
-            });
-        }, observerOptions);
-
-        // Add CSS animation class
-        const style = document.createElement('style');
-        style.textContent = `
-            .animate-in {
-                animation: slideInUp 0.8s ease forwards !important;
-            }
-
-            .section-title {
-                opacity: 0;
-                transform: translateY(30px);
-                animation: slideInUp 0.8s ease forwards;
-            }
-
-            .about-section .row > div {
-                opacity: 0;
-                animation: slideInLeft 0.8s ease forwards;
-            }
-
-            .about-section .row > div:last-child {
-                animation: slideInRight 0.8s ease forwards;
-                animation-delay: 0.2s;
-            }
-        `;
-        document.head.appendChild(style);
-
-        // Observe section titles for animation
-        document.querySelectorAll('.section-title').forEach((el, index) => {
-            el.style.animationDelay = `${index * 0.1}s`;
-        });
-
-        // Observe about section content
-        document.querySelectorAll('.about-section .row > div').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
-    <script>
-        // Portfolio filtering functionality
-        document.addEventListener('DOMContentLoaded', function () {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const portfolioCards = document.querySelectorAll('.portfolio-card');
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    const filter = this.getAttribute('data-filter');
-
-                    // Update active button
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-
-                    // Filter portfolio items
-                    portfolioCards.forEach(card => {
-                        const categories = card.getAttribute('data-category');
-
-                        if (filter === 'all' || categories.includes(filter)) {
-                            card.classList.remove('filter-hidden');
-                        } else {
-                            card.classList.add('filter-hidden');
-                        }
-                    });
-                });
-            });
-        });
-
-        // Project modal functionality (placeholder)
-        function openProjectModal(projectId) {
-            // Add your modal logic here
-            console.log('Opening modal for project:', projectId);
-            // You can implement a modal to show detailed project information
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
