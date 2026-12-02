@@ -6,6 +6,18 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+    /* ---------- Link source tracking (?from=...) -> Clarity tag ---------- */
+    try {
+        const params = new URLSearchParams(location.search);
+        let from = (params.get('from') || '').replace(/[^\w-]/g, '').slice(0, 40);
+        if (from) sessionStorage.setItem('from', from);
+        else from = sessionStorage.getItem('from') || '';
+        if (from && typeof window.clarity === 'function') {
+            window.clarity('set', 'from', from);
+            window.clarity('event', 'from_' + from);
+        }
+    } catch (e) { }
+
     /* ---------- Year ---------- */
     const year = $('#year');
     if (year) year.textContent = new Date().getFullYear();
@@ -213,6 +225,7 @@
             try {
                 await navigator.clipboard.writeText(copyBtn.dataset.email);
                 label.textContent = 'Copied!';
+                if (typeof window.clarity === 'function') window.clarity('event', 'copied_email');
             } catch (e) {
                 label.textContent = copyBtn.dataset.email;
             }
@@ -277,6 +290,7 @@
     const openModal = id => {
         const p = projects[id];
         if (!p) return;
+        if (typeof window.clarity === 'function') window.clarity('event', 'project_details_' + id);
         lastFocus = document.activeElement;
         const img = $('#modalImg');
         img.style.visibility = '';
