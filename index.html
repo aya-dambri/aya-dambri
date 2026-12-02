@@ -23,6 +23,27 @@
             if (t) document.documentElement.setAttribute('data-theme', t);
         } catch (e) { }
     </script>
+
+    <!-- ===== Analytics ===== -->
+    <!-- Microsoft Clarity: session recordings + heatmaps.
+         1) Create a free project at https://clarity.microsoft.com
+         2) Paste your Project ID below (Settings > Overview > Project ID) -->
+    <script>
+        (function () {
+            var CLARITY_ID = 'zmrtqc36u7';
+            if (!CLARITY_ID || CLARITY_ID === 'YOUR_CLARITY_ID') return;
+            if (location.hostname === 'localhost' || location.protocol === 'file:') return; // don't record your own local testing
+            (function (c, l, a, r, i, t, y) {
+                c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+                t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+                y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+            })(window, document, "clarity", "script", CLARITY_ID);
+        })();
+    </script>
+
+    <!-- Vercel Web Analytics: visitor counts, countries, referrers.
+         Enable it in Vercel: Project > Analytics > Enable. Works only on the deployed site. -->
+    <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body>
